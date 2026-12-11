@@ -22,8 +22,8 @@ function Shell() {
     <div className="wrap">
       <header className="top">
         <div className="brand">
-          <h1><b>Area</b> Estimation Lab</h1>
-          <span>Sample-based area estimation, step by step, on a simulated landscape</span>
+          <h1><b>Forest</b> Monitoring Lab</h1>
+          <span>Forest Monitoring, step by step, on a simulated landscape</span>
         </div>
         <span className="grow" />
         <Progress />
