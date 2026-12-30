@@ -3,7 +3,7 @@ import type {StepDef} from '../steps/types';
 
 export function Controls() {
     return (
-        <div>
+        <div className="controls">
             <h3>eSBAE</h3>
             <p className="muted">Settings will appear here in laters lessons.</p>
         </div>
