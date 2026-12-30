@@ -54,3 +54,9 @@ export const TOPICS: TopicDef[] = [
 /** The topic that holds a step id (used to open the right group). */
 export const topicOfStep = (stepId: string): TopicDef =>
   TOPICS.find(t => t.steps.some(s => s.id === stepId)) ?? TOPICS[0];
+
+/** Every step of every topic, in menu order. */
+export const ALL_STEPS: StepDef[] = TOPICS.flatMap(t => t.steps);
+
+/** Find a step in any topic. If none matches, use the first one. */
+export const stepById = (id:string): StepDef => ALL_STEPS.find(s => s.id === id) ?? ALL_STEPS[0];

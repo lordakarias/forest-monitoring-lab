@@ -2,13 +2,15 @@ import { FlowRibbon } from './components/FlowRibbon';
 import { GuidePanel } from './components/GuidePanel';
 import { MapCanvas } from './components/MapCanvas';
 import { StepNav } from './components/StepNav';
-import { stepById, STEPS } from './steps';
+//import { stepById, STEPS } from './steps';
+import { ALL_STEPS, stepById } from './topics';
 import { LabProvider, useLab } from './state/LabContext';
 
 /** Count finished tasks across all steps, for the pill in the header. */
 function Progress() {
   const lab = useLab();
-  const all = STEPS.flatMap(s => s.tasks);
+  //const all = STEPS.flatMap(s => s.tasks);
+  const all = ALL_STEPS.flatMap(s => s.tasks);
   const done = all.filter(t => t.done(lab)).length;
   return <span className="pill">Tasks <b>{done}</b>/{all.length}</span>;
 }
