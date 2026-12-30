@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { stepById, STEPS } from '../steps';
+//import { stepById, STEPS } from '../steps';
+import { stepById, topicOfStep } from '../topics';
 import { CHANNEL } from '../steps/types';
 import { useLab } from '../state/LabContext';
 
@@ -8,11 +9,15 @@ export function GuidePanel() {
   const lab = useLab();
   const st = stepById(lab.step);
   const g = st.guide;
-  const idx = STEPS.indexOf(st);
-  const next = STEPS[idx + 1];
+  //const idx = STEPS.indexOf(st);
+  //const next = STEPS[idx + 1];
+  const steps = topicOfStep(lab.step).steps;
+  const idx = steps.indexOf(st);
+  const next = steps[idx + 1];
+
   return (
     <aside className="card guide" aria-label="Guide">
-      <span className="eyebrow">{st.n === 0 ? 'Start' : `Step ${st.n} of ${STEPS.length - 1}`}</span>
+      <span className="eyebrow">{st.n === 0 ? 'Start' : `Step ${st.n} of ${steps.length - 1}`}</span>
       <h2>{st.title}</h2>
       <p className="tagline">{g.tagline}</p>
       {g.plain.map((p, k) => <p key={k} dangerouslySetInnerHTML={{ __html: p }} />)}

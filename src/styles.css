@@ -244,7 +244,8 @@ footer { padding-block: 4px 26px; color: var(--muted); font-size: 12px; }
 .topic-head { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 6px; align-items: center; width: 100%; text-align: left; padding: 8px 6px; border: 0; border-radius: 10px; background: none; color: var(--ink); cursor: pointer; }
 .topic-head:hover { background: var(--raised); }
 .topic-head .t { font: 600 14px/1.2 var(--f-display); }
-.chev { font-size: 11px; color: var(--muted); transition: transform .15s ease; }
+
+.chev { font-size: 25px; line-height: 1; color: var(--ink); transition: transform .15s ease; }
 .topic-head[aria-expanded="true"] .chev { transform: rotate(90deg); color: var(--accent); }
 .topic ol { padding: 2px 0 6px 6px !important; }
 .topic.planned .topic-head .t { color: var(--muted); }
