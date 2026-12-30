@@ -1,6 +1,6 @@
 import { STEPS } from './steps';
 import type { StepDef } from './steps/types';
-
+import { ESBAE_STEPS} from './steps-esbae';
 /**
  * A topic is one group in the left menu (for example "Area estimation workflow").
  * - status 'ready': the topic has steps you can open.
@@ -27,6 +27,13 @@ export const TOPICS: TopicDef[] = [
     status: 'ready',
     steps: STEPS,
   },
+    {
+    id: 'esbae',
+    title: 'eSBAE (probability strata)',
+    short: 'Systematic grid + change probability',
+    status: 'ready',
+    steps: ESBAE_STEPS,
+  },
   {
     id: 'change',
     title: 'Forest change (two dates)',
@@ -41,13 +48,7 @@ export const TOPICS: TopicDef[] = [
     status: 'planned',
     steps: [],
   },
-  {
-    id: 'esbae',
-    title: 'eSBAE (probability strata)',
-    short: 'Systematic grid + change probability',
-    status: 'planned',
-    steps: [],
-  },
+
 ];
 
 /** The topic that holds a step id (used to open the right group). */
