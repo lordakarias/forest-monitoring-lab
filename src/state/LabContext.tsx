@@ -45,7 +45,8 @@ export const DEFAULTS: Settings = {
   seed: 7,
 };
 
-export type StepId = 'overview' | 'mosaic' | 'classify' | 'mapArea' | 'design' | 'interpret' | 'matrix' | 'area';
+//export type StepId = 'overview' | 'mosaic' | 'classify' | 'mapArea' | 'design' | 'interpret' | 'matrix' | 'area';
+export type StepId = 'overview' | 'mosaic' | 'classify' | 'mapArea' | 'design' | 'interpret' | 'matrix' | 'area' | 'esbaeIntro';
 export type LayerId = 'reference' | 'mosaic' | 'map';
 
 /** Results computed from the settings. Each one is recomputed only when its inputs change. */
@@ -103,7 +104,7 @@ function save(key: string, value: unknown) {
 
 const DEFAULT_LAYER: Record<StepId, LayerId> = {
   overview: 'reference', mosaic: 'mosaic', classify: 'map', mapArea: 'map',
-  design: 'map', interpret: 'reference', matrix: 'map', area: 'map',
+  design: 'map', interpret: 'reference', matrix: 'map', area: 'map',   esbaeIntro: 'reference',
 };
 
 export function LabProvider({ children }: { children: ReactNode }) {
