@@ -45,7 +45,6 @@ export const DEFAULTS: Settings = {
   seed: 7,
 };
 
-//export type StepId = 'overview' | 'mosaic' | 'classify' | 'mapArea' | 'design' | 'interpret' | 'matrix' | 'area';
 export type StepId = 'overview' | 'mosaic' | 'classify' | 'mapArea' | 'design' | 'interpret' | 'matrix' | 'area' | 'esbaeIntro' | 'esbaePre';
 export type LayerId = 'reference' | 'mosaic' | 'map';
 

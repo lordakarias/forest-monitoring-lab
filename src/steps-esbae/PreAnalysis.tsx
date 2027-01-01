@@ -1,6 +1,8 @@
 import {TOTAL_HA} from '../lib/landscape';
 import {useLab} from '../state/LabContext';
 import type { StepDef } from '../steps/types';
+import { CLASSES } from '../lib/classes';
+import { Swatch } from '../components/ui';
 
 function StatTile(props:{label: string; value:number; unit:string}){
     return (
@@ -10,6 +12,8 @@ function StatTile(props:{label: string; value:number; unit:string}){
         </div>
     )
 }
+
+
 
 export function Controls(){
     return (
@@ -27,10 +31,32 @@ export function Results(){
     const share = Math.round((forestHa / TOTAL_HA) * 100);
     return(
         <div className="results">
-            <h2>Pre-Analysis</h2>
+            <h2>Pre-analysis</h2>
             <StatTile label="Total area" value={TOTAL_HA} unit="ha" />
             <StatTile label="Forest on the map" value={forestHa} unit="ha" />
             <StatTile label="Share of forest" value={share} unit="%" />
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Class</th>
+                        <th>Map area (ha)</th>
+                        <th>Share</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {
+                        CLASSES.map(c=> 
+                                    <tr key={c.id}>
+                                        <td><Swatch color={c.color} />{c.name}</td>
+                                        <td>{d.mapCells[c.id].toLocaleString()}</td>
+                                        <td>{Math.round((d.mapCells[c.id] / TOTAL_HA) * 100)} %</td>
+                                    </tr> 
+                                )
+                    }
+
+                </tbody>
+            </table>
         </div>
     )
 }
